@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 248 57% 5%; /* #080616 */
+    --foreground: 0 0% 100%;
+
+    --card: 241 53% 21%; /* #1A1953 */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 241 53% 21%; /* #1A1953 */
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 240 78% 54%; /* #2F2FE4 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 74% 33%; /* #162E93 */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 241 53% 21%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 228 74% 33%; /* #162E93 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 241 53% 21%; /* #1A1953 */
+    --input: 241 53% 21%;
+    --ring: 240 78% 54%; /* #2F2FE4 */
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* CSS custom property helpers for Tailwind v4 compatibility */
+@layer utilities {
+  .bg-background { background-color: hsl(var(--background)); }
+  .bg-foreground { background-color: hsl(var(--foreground)); }
+  .bg-card { background-color: hsl(var(--card)); }
+  .bg-popover { background-color: hsl(var(--popover)); }
+  .bg-primary { background-color: hsl(var(--primary)); }
+  .bg-secondary { background-color: hsl(var(--secondary)); }
+  .bg-muted { background-color: hsl(var(--muted)); }
+  .bg-accent { background-color: hsl(var(--accent)); }
+  .bg-destructive { background-color: hsl(var(--destructive)); }
+
+  .text-background { color: hsl(var(--background)); }
+  .text-foreground { color: hsl(var(--foreground)); }
+  .text-card-foreground { color: hsl(var(--card-foreground)); }
+  .text-popover-foreground { color: hsl(var(--popover-foreground)); }
+  .text-primary { color: hsl(var(--primary)); }
+  .text-primary-foreground { color: hsl(var(--primary-foreground)); }
+  .text-secondary-foreground { color: hsl(var(--secondary-foreground)); }
+  .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+  .text-accent-foreground { color: hsl(var(--accent-foreground)); }
+  .text-destructive-foreground { color: hsl(var(--destructive-foreground)); }
+
+  .border-border { border-color: hsl(var(--border)); }
+  .border-input { border-color: hsl(var(--input)); }
+  .ring-ring { --tw-ring-color: hsl(var(--ring)); }
+
+  .rounded-radius { border-radius: var(--radius); }
+  .shadow-primary\/25 { box-shadow: 0 4px 32px 0 hsl(var(--primary) / 0.25); }
+}
+
+/* Animation utilities */
+@keyframes animate-in {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in {
+  animation: animate-in 0.5s ease both;
+}
+.fade-in { animation-name: fadeIn; }
+.slide-in-from-bottom-4 { --slide-from: 1rem; }
+.slide-in-from-bottom-6 { --slide-from: 1.5rem; }
+.slide-in-from-bottom-10 { --slide-from: 2.5rem; }
+.fill-mode-both { animation-fill-mode: both; }
+.delay-150 { animation-delay: 150ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.duration-500 { animation-duration: 500ms; }
+.duration-700 { animation-duration: 700ms; }
+.duration-1000 { animation-duration: 1000ms; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(var(--slide-from, 0)); }
+  to   { opacity: 1; transform: translateY(0); }
+}
